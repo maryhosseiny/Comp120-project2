@@ -23,9 +23,9 @@ This is an electronic version of the memory game *Simon Says*, built with an Ard
 | Component | Arduino pin | Notes |
 |---|---|---|
 | Left LED (red) | 5 | Anode to pin 2, cathode through a 220 Ω resistor to GND |
-| Right LED (blue/green) | 7 | Anode to pin 3, cathode through a 220 Ω resistor to GND |
-| Left button | 4 | Other leg to GND (uses the Arduino's internal pull-up resistor) |
-| Right button | 6 | Other leg to GND (uses the Arduino's internal pull-up resistor) |
+| Right LED (green) | 7 | Anode to pin 3, cathode through a 220 Ω resistor to GND |
+| Left button | 6 | Other leg to GND (uses the Arduino's internal pull-up resistor) |
+| Right button | 4 | Other leg to GND (uses the Arduino's internal pull-up resistor) |
 | Piezo speaker | 3 | (+) to pin 6, (−) to GND |
 | Power rails | 5V, GND | Arduino 5V and GND go to the breadboard rails |
  
