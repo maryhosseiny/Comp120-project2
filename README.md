@@ -99,6 +99,7 @@ The code is split into small functions. Each function does one job:
 Design choices:
  
 - **Global variables.** The only globals are `const` values including pin numbers, timings, and note frequencies. The game state lives in local variables and moves between functions through parameters and return values.
+- - **Array for the sequence.** `playGame()` stores the sequence in a local array. It passes the array to `showSequence()` and `getPlayerResponse()` as a `const` parameter, so those functions can read it but can't change it.
 - **`static` local variables.** Used so that each array is set up once and stays in memory for the whole program. Every later call reuses the saved values.
   - `updateBestScore()` keeps the best score between games with `static int bestScore`.
   - The melody arrays inside each sound function are `static const`, so they are created only once.
