@@ -99,11 +99,10 @@ The code is split into small functions. Each function does one job:
 Design choices:
  
 - **Global variables.** The only globals are `const` values including pin numbers, timings, and note frequencies. The game state lives in local variables and moves between functions through parameters and return values.
-- - **Array for the sequence.** `playGame()` stores the sequence in a local array. It passes the array to `showSequence()` and `getPlayerResponse()` as a `const` parameter, so those functions can read it but can't change it.
+- **Array for the sequence.** `playGame()` stores the sequence in a local array. It passes the array to `showSequence()` and `getPlayerResponse()` as a `const` parameter, so those functions can read it but can't change it.
 - **`static` local variables.** Used so that each array is set up once and stays in memory for the whole program. Every later call reuses the saved values.
   - `updateBestScore()` keeps the best score between games with `static int bestScore`.
   - The melody arrays inside each sound function are `static const`, so they are created only once.
-- **Enums for readability.** `Side` (`SIDE_LEFT`, `SIDE_RIGHT`, `SIDE_NONE`) and `RoundResult` (`ROUND_PASSED`, `ROUND_WRONG_BUTTON`, `ROUND_TIMEOUT`)
 - **Constants instead of hard-coded values.** Every timing (250 ms light, 3 s timeout, debounce), pin, and sound frequency are named constants at the top of the file.
 - **Real randomness.** The random generator is seeded with `micros()` so every game gets a new sequence each game.
 - **Debouncing.** Each press is confirmed after 30 ms. The program then waits for the button to be released, so one press never counts twice.
