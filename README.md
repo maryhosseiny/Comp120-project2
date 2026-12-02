@@ -86,26 +86,24 @@ Levels completed: 2
 Best this session: 2
 ```
 ## Program Design
- 
+
 The code is split into small functions. Each function does one job:
- 
+
 | Group | Functions | Purpose |
 |---|---|---|
-| Game flow | `waitForStartPress`, `playGame`, `extendSequence`, `showSequence`, `getPlayerResponse`, `reportLoss`, `updateBestScore`, `printSummary` | Run one game from start to finish |
-| Input / output | `waitForPress`, `readPressedSide`, `isPressed`, `showPressUntilRelease`, `flashSide`, `setBothLeds` | Read buttons with debouncing and a timeout, and drive the LEDs |
-| Helpers | `ledPinFor`, `buttonPinFor`, `toneFor`, `sideToChar` | Map a Left/Right side to its pin, tone, or letter |
-| Sound | `playMelody`, `playIntroTune`, `playSuccessSound`, `playErrorSound`, `playGameOverTune` | All speaker output |
- 
+| Game flow | `wait_for_start`, `play_game`, `extend_sequence`, `show_sequence`, `get_player_response`, `report_loss`, `update_best_score`, `print_summary` | Run one game from start to finish |
+| Buttons and LEDs | `read_button`, `wait_for_press`, `hold_until_release`, `flash_side` | Read buttons with debouncing and a timeout, and drive the LEDs |
+| Helpers | `led_pin_for`, `button_pin_for`, `tone_for`, `side_to_char` | Map a Left/Right side to its pin, tone, or letter |
+| Sound | `play_note`, `play_intro_tune`, `play_success_sound`, `play_error_sound`, `play_game_over_tune` | All speaker output |
+
 Design choices:
- 
-- **Global variables.** The only globals are `const` values including pin numbers, timings, and note frequencies. The game state lives in local variables and moves between functions through parameters and return values.
-- **Array for the sequence.** `playGame()` stores the sequence in a local array. It passes the array to `showSequence()` and `getPlayerResponse()` as a `const` parameter, so those functions can read it but can't change it.
-- **`static` local variables.** Used so that each array is set up once and stays in memory for the whole program. Every later call reuses the saved values.
-  - `updateBestScore()` keeps the best score between games with `static int bestScore`.
-  - The melody arrays inside each sound function are `static const`, so they are created only once.
-- **Constants instead of hard-coded values.** Every timing (250 ms light, 3 s timeout, debounce), pin, and sound frequency are named constants at the top of the file.
-- **Real randomness.** The random generator is seeded with `micros()` so every game gets a new sequence each game.
-- **Debouncing.** Each press is confirmed after 30 ms. The program then waits for the button to be released, so one press never counts twice.
+
+- **Global variables.** The only globals are `const` values: pin numbers, side and result codes, timings, and note frequencies. The game state lives in local variables and moves between functions through parameters and return values.
+- **Array for the sequence.** `play_game()` stores the sequence in a local array of up to 50 steps (`MAX_LENGTH`). It passes the array to `extend_sequence()`, `show_sequence()` and `get_player_response()` as a parameter.
+- **`static` local variable.** `update_best_score()` keeps the best score between games with `static int best`. The variable is set to 0 only once and keeps its value for the whole session, but no other function can see it.
+- **Named constants.** Every pin, game timing (250 ms light, 3 s timeout, 30 ms debounce, 800 ms level pause), and note frequency is a named constant at the top of the file.
+- **Real randomness.** The random generator is seeded with `micros()` when the player presses start, so every game gets a new sequence.
+- **Debouncing.** After a press is detected, the program waits 30 ms for the button to settle. It then waits for the button to be released and waits another 30 ms, so one press never counts twice.
  
 
 
