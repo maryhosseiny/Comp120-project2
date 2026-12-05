@@ -32,9 +32,10 @@ This is an electronic version of the memory game *Simon Says*, built with an Ard
 Because the buttons use `INPUT_PULLUP`, no extra resistors are needed for them. A button reads `HIGH` normally and `LOW` when pressed.
 
 ### Tinkercad Simulation
- 
+
 ![Tinkercad circuit diagram](images/tinkercad_circuit.png)
- 
+<img width="4284" height="4445" alt="physical_simon_says" src="https://github.com/user-attachments/assets/be1fcb56-988f-4e88-a657-d2bd1efb9e5a" />
+
 Tinkercad link: https://www.tinkercad.com/things/lPbpmAgqIfB/editel?returnTo=%2Fusers%2FeEAZ0dnr7Ap&sharecode=Ui5oH-NeHJxyn1jUpDMF0729UUy_hQ-uEV0jAiKYc-E
 
 ## How to Play
