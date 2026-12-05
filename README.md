@@ -33,8 +33,11 @@ Because the buttons use `INPUT_PULLUP`, no extra resistors are needed for them. 
 
 ### Tinkercad Simulation
 
+https://github.com/user-attachments/assets/2b116baf-49d4-4d48-9d4c-695dd69fab5e
+
 ![Tinkercad circuit diagram](images/tinkercad_circuit.png)
-<img width="4284" height="4445" alt="physical_simon_says" src="https://github.com/user-attachments/assets/be1fcb56-988f-4e88-a657-d2bd1efb9e5a" />
+<img src="images/tinkercad_circuit.png" width="50%">
+<img width="50%" alt="physical_simon_says" src="https://github.com/user-attachments/assets/be1fcb56-988f-4e88-a657-d2bd1efb9e5a" />
 
 Tinkercad link: https://www.tinkercad.com/things/lPbpmAgqIfB/editel?returnTo=%2Fusers%2FeEAZ0dnr7Ap&sharecode=Ui5oH-NeHJxyn1jUpDMF0729UUy_hQ-uEV0jAiKYc-E
 
