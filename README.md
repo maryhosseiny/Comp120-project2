@@ -2,7 +2,7 @@
  
 **COMP 120 – Project 2**
  
-**Group members:** Mary, Meescha, Lauryn
+**Group members:** Mary, Meescha, Lauryn, Kiara
  
 ## Project Overview
  
