@@ -1,6 +1,6 @@
 /*Simon Says - Arduino Memory Game
 COMP 120 Project 2
-Lauryn, Mary, Meescha
+Lauryn, Mary, Meescha, Kiara
 December 2nd, 2026
 
 Wiring:
